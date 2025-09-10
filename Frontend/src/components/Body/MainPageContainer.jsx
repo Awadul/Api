@@ -2,6 +2,7 @@ import React from "react";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import BlogCard from "./BlogCardContainer/BlogCard";
+import ProjectsSwiper from "./ProjectsSwiper";
 import "./MainPageContainer.css";
 
 const MainPageContainer = () => {
@@ -162,18 +163,7 @@ const MainPageContainer = () => {
                         </p>
                     </div>
 
-                    <div className="projects-grid">
-                        {blogs.length === 0 ? (
-                            <div className="empty-state">
-                                <h3>No projects yet</h3>
-                                <p>Projects will be showcased here soon!</p>
-                            </div>
-                        ) : (
-                            blogs.map((blog) => (
-                                <BlogCard key={blog._id} blog={blog} />
-                            ))
-                        )}
-                    </div>
+                    <ProjectsSwiper projects={blogs} />
                 </div>
             </section>
 
