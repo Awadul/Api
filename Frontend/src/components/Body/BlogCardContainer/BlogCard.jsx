@@ -6,51 +6,56 @@ const BlogCard = ({ blog }) => {
     const date = new Date(dateString);
     return date.toLocaleDateString('en-US', {
       year: 'numeric',
-      month: 'long',
+      month: 'short',
       day: 'numeric'
     });
   };
 
-  const truncateText = (text, maxLength = 150) => {
+  const truncateText = (text, maxLength = 120) => {
     if (!text) return '';
     return text.length > maxLength ? text.substring(0, maxLength) + '...' : text;
   };
 
+  const getProjectType = (title) => {
+    const lowerTitle = title.toLowerCase();
+    if (lowerTitle.includes('web') || lowerTitle.includes('app')) return '💻 Web App';
+    if (lowerTitle.includes('mobile')) return '📱 Mobile';
+    if (lowerTitle.includes('design')) return '🎨 Design';
+    if (lowerTitle.includes('api')) return '🔧 API';
+    return '🚀 Project';
+  };
+
   return (
-    <div className="blog-card">
-      <div className="blog-card-image">
+    <div className="project-card">
+      <div className="project-card-image">
         {blog.coverImage ? (
           <img src={blog.coverImage} alt={blog.title} />
         ) : (
-          <div className="blog-card-placeholder">
-            <div className="placeholder-icon">📝</div>
+          <div className="project-card-placeholder">
+            <div className="placeholder-icon">�</div>
           </div>
         )}
-        <div className="blog-card-overlay">
-          <button className="read-more-btn">Read Article</button>
+        <div className="project-card-overlay">
+          <button className="view-project-btn">View Project</button>
         </div>
       </div>
-      
-      <div className="blog-card-content">
-        <div className="blog-card-meta">
-          <span className="blog-date">{formatDate(blog.createdAt)}</span>
-          <div className="blog-stats">
-            <span className="blog-impressions">
-              👁 {blog.impressions || 0}
-            </span>
-          </div>
+
+      <div className="project-card-content">
+        <div className="project-card-meta">
+          <span className="project-type">{getProjectType(blog.title || '')}</span>
+          <span className="project-date">{formatDate(blog.createdAt)}</span>
         </div>
-        
-        <h3 className="blog-card-title">
-          {blog.title || 'Untitled Post'}
+
+        <h3 className="project-card-title">
+          {blog.title || 'Untitled Project'}
         </h3>
-        
-        <p className="blog-card-excerpt">
+
+        <p className="project-card-description">
           {truncateText(blog.text)}
         </p>
-        
-        <div className="blog-card-footer">
-          <div className="blog-author">
+
+        <div className="project-card-footer">
+          <div className="project-author">
             <div className="author-avatar">
               {blog.createdBY ? blog.createdBY.charAt(0).toUpperCase() : 'A'}
             </div>
@@ -58,13 +63,16 @@ const BlogCard = ({ blog }) => {
               {blog.createdBY || 'Anonymous'}
             </span>
           </div>
-          
-          <div className="blog-card-actions">
+
+          <div className="project-card-actions">
             <button className="action-btn like-btn" title="Like">
               ❤️
             </button>
             <button className="action-btn share-btn" title="Share">
               🔗
+            </button>
+            <button className="action-btn demo-btn" title="Live Demo">
+              🌐
             </button>
           </div>
         </div>
