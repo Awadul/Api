@@ -9,6 +9,18 @@ import './ProjectsSwiper.css';
 
 const ProjectsSwiper = ({ projects }) => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
+
+  // Handle text animation when slide changes
+  useEffect(() => {
+    if (activeIndex !== null) {
+      setIsAnimating(true);
+      const timer = setTimeout(() => {
+        setIsAnimating(false);
+      }, 600); // Match animation duration
+      return () => clearTimeout(timer);
+    }
+  }, [activeIndex]);
 
   // Sample project data with images - replace with actual data
   const projectData = projects.length > 0 ? projects.map((blog, index) => ({
@@ -75,7 +87,14 @@ const ProjectsSwiper = ({ projects }) => {
           }}
           modules={[EffectCube, Pagination, Navigation, Autoplay]}
           className="projects-swiper"
-          onSlideChange={(swiper) => setActiveIndex(swiper.activeIndex)}
+          onSlideChange={(swiper) => {
+            // Trigger fade out animation
+            setIsAnimating(true);
+            // Update index after a brief delay for smooth transition
+            setTimeout(() => {
+              setActiveIndex(swiper.realIndex);
+            }, 150);
+          }}
         >
           {projectData.map((project, index) => (
             <SwiperSlide key={project.id}>
@@ -96,7 +115,7 @@ const ProjectsSwiper = ({ projects }) => {
       </div>
 
       <div className="swiper-right">
-        <div className="project-details">
+        <div className={`project-details ${isAnimating ? 'animate-fade-out' : 'animate-fade-in'}`}>
           <div className="project-header">
             <h2 className="project-title">{activeProject.title}</h2>
             <div className="project-number">

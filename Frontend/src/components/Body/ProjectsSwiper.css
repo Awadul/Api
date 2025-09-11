@@ -119,13 +119,49 @@
   border-radius: 50%;
 }
 
-/* Right Side - Project Details */
-.swiper-right {
-  padding: 2rem 0;
-}
-
+/* Text Animation Classes */
 .project-details {
   max-width: 500px;
+}
+
+.project-details.animate-fade-in {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.project-details.animate-fade-out {
+  animation: fadeOutDown 0.3s ease-in forwards;
+}
+
+/* Keyframe Animations */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOutDown {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* Enhanced transitions for all text elements */
+.project-title,
+.project-description p,
+.project-technologies h4,
+.tech-tag,
+.project-btn {
+  transition: all 0.3s ease;
 }
 
 .project-header {
