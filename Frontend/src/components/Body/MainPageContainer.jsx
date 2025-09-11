@@ -1,6 +1,7 @@
 import React from "react";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import Typewriter from "typewriter-effect";
 import BlogCard from "./BlogCardContainer/BlogCard";
 import ProjectsSwiper from "./ProjectsSwiper";
 import "./MainPageContainer.css";
@@ -53,26 +54,75 @@ const MainPageContainer = () => {
         <div className="main-container">
             {/* Hero Section */}
             <section className="hero-section" id="hero">
-                <div className="hero-content">
-                    <h1 className="hero-title">Welcome to My Portfolio</h1>
-                    <p className="hero-subtitle">
-                        Full-Stack Developer & Creative Writer
-                    </p>
-                    <div className="hero-description">
-                        <p>
-                            Crafting digital experiences through code and storytelling.
-                            Explore my journey through projects, thoughts, and innovations.
-                        </p>
+                <div className="hero-container">
+                    <div className="hero-content">
+                        <div className="hero-text-content">
+                            <div className="hero-greeting">
+                                <span className="greeting-text">Hello, I'm</span>
+                                <div className="greeting-accent"></div>
+                            </div>
+                            <h1 className="hero-title">
+                                <span className="title-text">Muhammad Awais Abdullah</span>
+                            </h1>
+                            <div className="typewriter-container">
+                                <Typewriter
+                                    options={{
+                                        strings: [
+                                            'Full-Stack Developer',
+                                            'React Developer',
+                                            'Node.js Developer',
+                                            'Problem Solver',
+                                            'Creative Thinker'
+                                        ],
+                                        autoStart: true,
+                                        loop: true,
+                                        delay: 80,
+                                        deleteSpeed: 40,
+                                        pauseFor: 1500,
+                                        cursor: '|',
+                                        cursorClassName: 'cursor'
+                                    }}
+                                />
+                            </div>
+                            <p className="hero-subtitle">
+                                Crafting digital experiences through code and storytelling
+                            </p>
+                            <div className="hero-description">
+                                <p>
+                                    Passionate about creating innovative solutions that make a difference.
+                                </p>
+                            </div>
+                        </div>
+                        <div className="hero-actions">
+                            <button className="cta-button primary">
+                                <span>View My Work</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                </svg>
+                            </button>
+                            <button className="cta-button secondary">
+                                <span>Get In Touch</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M3 8L10.89 4.26C11.2187 4.10222 11.5817 4.10222 11.91 4.26L19.8 8M21 8V16C21 16.5304 20.7893 17.0391 20.4142 17.4142C20.0391 17.7893 19.5304 18 19 18H5C4.46957 18 3.96086 17.7893 3.58579 17.4142C3.21071 17.0391 3 16.5304 3 16V8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
-                    <div className="hero-actions">
-                        <button className="cta-button primary">View My Work</button>
-                        <button className="cta-button secondary">Get In Touch</button>
+
+                    <div className="hero-visual">
+                        <div className="hero-image-container">
+                            <div className="hero-image-placeholder">
+                                <div className="hero-icon">👨‍💻</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div className="hero-visual">
-                    <div className="hero-image-placeholder">
-                        <div className="hero-icon">👨‍💻</div>
+
+                <div className="hero-scroll-indicator">
+                    <div className="scroll-mouse">
+                        <div className="scroll-wheel"></div>
                     </div>
+                    <span>Scroll Down</span>
                 </div>
             </section>
 
@@ -135,16 +185,20 @@ const MainPageContainer = () => {
                         <div className="about-details">
                             <div className="about-stats">
                                 <div className="stat-item">
-                                    <span className="stat-number">{blogs.length}+</span>
-                                    <span className="stat-label">Projects</span>
-                                </div>
-                                <div className="stat-item">
                                     <span className="stat-number">2+</span>
                                     <span className="stat-label">Years Experience</span>
                                 </div>
                                 <div className="stat-item">
+                                    <span className="stat-number">{blogs.length}+</span>
+                                    <span className="stat-label">Projects Completed</span>
+                                </div>
+                                <div className="stat-item">
                                     <span className="stat-number">10+</span>
-                                    <span className="stat-label">Technologies</span>
+                                    <span className="stat-label">Technologies Mastered</span>
+                                </div>
+                                <div className="stat-item">
+                                    <span className="stat-number">50+</span>
+                                    <span className="stat-label">Commits This Year</span>
                                 </div>
                             </div>
                         </div>
